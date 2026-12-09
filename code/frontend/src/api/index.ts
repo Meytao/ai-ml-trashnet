@@ -1,0 +1,7 @@
+export * as ClassesApi from './classes'
+export * as PredictApi from './predict'
+export * as EdaApi from './eda'
+export * as FeaturesApi from './features'
+export * as ModelsApi from './models'
+export * as CompareApi from './compare'
+export * as PreprocessApi from './preprocess'
