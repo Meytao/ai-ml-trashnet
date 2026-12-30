@@ -368,7 +368,9 @@ def run_quick_predict_test() -> None:
         from backend.core.inference import predict_all
 
         test_dir = os.path.join(PROJECT_DIR, "backend", "test_img")
-        for fname in os.listdir(test_dir):
+        for fname in sorted(os.listdir(test_dir)):
+            if not fname.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+                continue
             fpath = os.path.join(test_dir, fname)
             with open(fpath, "rb") as f:
                 image_bytes = f.read()

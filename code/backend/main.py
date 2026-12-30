@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import logging
+import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -103,7 +104,8 @@ def on_startup() -> None:
         log.error("模型加载失败：%s", e)
 
 
-# 把 backend/models 暴露为静态路径
+# 把 backend/models 暴露为静态路径（目录不存在时跳过挂载，避免启动即报错）
+os.makedirs(MODELS_DIR, exist_ok=True)
 app.mount("/static/models", StaticFiles(directory=MODELS_DIR), name="static_models")
 
 

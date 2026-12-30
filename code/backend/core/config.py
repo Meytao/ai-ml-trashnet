@@ -14,10 +14,16 @@ import numpy as np
 # ---- 路径配置 ----
 BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECT_DIR = os.path.dirname(BACKEND_DIR)
+REPO_ROOT = os.path.dirname(PROJECT_DIR)
 
 MODELS_DIR = os.path.join(BACKEND_DIR, "models")
 DATA_DIR = os.path.join(BACKEND_DIR, "data")
 TEST_IMG_DIR = os.path.join(BACKEND_DIR, "test_img")
+
+# TrashNet 数据集（不在仓库中，用 scripts/download_dataset.py 下载）
+DATASET_DIR = os.environ.get(
+    "TRASHNET_DATASET", os.path.join(REPO_ROOT, "dataset", "dataset-resized")
+)
 
 # 训练好的模型文件
 SVM_MODEL_PATH = os.path.join(MODELS_DIR, "best_svm_model.pkl")

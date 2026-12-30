@@ -19,11 +19,18 @@ router = APIRouter(prefix="/api/preprocess", tags=["preprocess"])
 # 避免每次请求都让前端上传
 DEMO_IMG_DIR = "test_img"
 
+_DEMO_MISSING_HINT = (
+    "缺少演示图片。请先运行 scripts/download_dataset.py 下载数据集，"
+    "再运行 scripts/prepare_demo_images.py 生成 code/backend/test_img/ 下的演示图。"
+)
+
 
 def _load_demo_image(name: str = "cardboard3.jpg") -> np.ndarray:
     import os
 
     path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), DEMO_IMG_DIR, name)
+    if not os.path.exists(path):
+        raise HTTPException(status_code=503, detail=f"{_DEMO_MISSING_HINT}（缺少 {name}）")
     pil = Image.open(path).convert("RGB")
     return np.array(pil)
 

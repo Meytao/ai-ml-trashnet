@@ -16,9 +16,9 @@ sys.path.insert(0, PROJECT_DIR)
 import cv2
 import numpy as np
 
-from backend.core.config import CLASS_NAMES_EN, DATA_DIR
+from backend.core.config import CLASS_NAMES_EN, DATA_DIR, DATASET_DIR
 
-DATASET_PATH = os.path.join(PROJECT_DIR, "backend", "dataset-resized")
+DATASET_PATH = DATASET_DIR  # TrashNet 数据集根目录（仓库根 dataset/dataset-resized/）
 
 # 读取已有 eda_data.json
 with open(os.path.join(DATA_DIR, "eda_data.json"), "r", encoding="utf-8") as f:

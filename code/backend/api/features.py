@@ -41,12 +41,20 @@ from ..core.segment import segment_object
 router = APIRouter(prefix="/api/features", tags=["features"])
 
 
+_DEMO_MISSING_HINT = (
+    "缺少演示图片。请先运行 scripts/download_dataset.py 下载数据集，"
+    "再运行 scripts/prepare_demo_images.py 生成 code/backend/test_img/ 下的演示图。"
+)
+
+
 def _load_demo_image(name: str = "cardboard3.jpg"):
     import os
 
     path = os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "test_img", name
     )
+    if not os.path.exists(path):
+        raise HTTPException(status_code=503, detail=f"{_DEMO_MISSING_HINT}（缺少 {name}）")
     pil = Image.open(path).convert("RGB")
     return np.array(pil)
 
@@ -58,7 +66,9 @@ async def manual_features_get(
     """GET 模式：使用预置演示图。"""
     try:
         img_rgb = _load_demo_image(sample)
-    except FileNotFoundError:
+    except HTTPException as exc:
+        if exc.status_code != 503:
+            raise
         img_rgb = _load_demo_image("cardboard3.jpg")
 
     pre = preprocess_image(img_rgb, CONFIG)
@@ -107,7 +117,9 @@ async def deep_features_get(
     """GET 模式：使用预置演示图。"""
     try:
         img_rgb = _load_demo_image(sample)
-    except FileNotFoundError:
+    except HTTPException as exc:
+        if exc.status_code != 503:
+            raise
         img_rgb = _load_demo_image("cardboard3.jpg")
 
     val_transform = transforms.Compose(

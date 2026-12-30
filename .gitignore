@@ -23,3 +23,20 @@ Thumbs.db
 
 # Jupyter
 .ipynb_checkpoints/
+
+# TrashNet 数据集（第三方数据，不随仓库分发，用 scripts/download_dataset.py 下载）
+dataset/
+code/backend/dataset-resized/
+
+# 训练产出的模型权重（用 code/train/main.ipynb 重新训练生成）
+code/backend/models/*.pkl
+code/backend/models/*.pth
+code/backend/models/*.joblib
+
+# 演示图（来自数据集，用 scripts/prepare_demo_images.py 生成）
+code/backend/test_img/*.jpg
+code/backend/test_img/*.png
+
+# 训练输出目录
+code/train/outputs/
+outputs/

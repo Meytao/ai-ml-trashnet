@@ -26,12 +26,12 @@ from sklearn.metrics import (accuracy_score, classification_report, confusion_ma
                               roc_auc_score, precision_recall_fscore_support)
 from sklearn.preprocessing import LabelBinarizer
 
-from backend.core.config import CLASS_NAMES_EN, CLASS_INFO, DATA_DIR, CONFIG, RANDOM_STATE
+from backend.core.config import CLASS_NAMES_EN, CLASS_INFO, DATA_DIR, DATASET_DIR, CONFIG, RANDOM_STATE
 from backend.core.features import extract_manual_features
 from backend.core.models_ml import load_svm, load_rf
 from backend.core.models_dl import load_custom_cnn, load_mobilenetv2, DEVICE
 
-DATASET_PATH = os.path.join(PROJECT_DIR, "backend", "dataset-resized")
+DATASET_PATH = DATASET_DIR  # TrashNet 数据集根目录（仓库根 dataset/dataset-resized/）
 os.makedirs(DATA_DIR, exist_ok=True)
 
 random.seed(RANDOM_STATE)
